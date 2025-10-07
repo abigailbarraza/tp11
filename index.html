@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="es" data-modo="oscuro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP 11 - JavaScript - Respuestas</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap');
+
+        *[data-modo="oscuro"] {
+            --color-fondo: #121212;
+            --color-texto: #e0e0e0;
+            --color-titulo: #bb86fc;
+            --color-borde: #333;
+            --color-fondo-codigo: #1e1e1e;
+        }
+
+        *[data-modo="claro"] {
+            --color-fondo: #f9f9f9;
+            --color-texto: #333;
+            --color-titulo: #2c3e50;
+            --color-borde: #ccc;
+            --color-fondo-codigo: #f0f0f0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            background: var(--color-fondo);
+            color: var(--color-texto);
+            font-family: "Space Grotesk", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--color-titulo);
+        }
+
+        h1 {
+            border-bottom: 2px solid var(--color-borde);
+            padding-bottom: 10px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        pre {
+            background: var(--color-fondo-codigo);
+            padding: 10px;
+            border-left: 5px solid #ccc;
+        }
+
+        .ejercicios {
+            margin-top: 10px;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .icon-large {
+            width: 24px;
+            height: 24px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        button {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background-color: var(--color-titulo);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        /* Estilos adicionales para los ejercicios */
+        .phase {
+            background-color: var(--color-fondo-codigo);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--color-titulo);
+        }
+
+        .exercise {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: var(--color-fondo);
+            border-radius: 5px;
+            border: 1px solid var(--color-borde);
+        }
+
+        .result {
+            background-color: var(--color-fondo-codigo);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-line;
+        }
+
+        .output {
+            background-color: var(--color-fondo-codigo);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border: 1px solid var(--color-borde);
+        }
+
+        .test-button {
+            position: static;
+            background-color: var(--color-titulo);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        input, select {
+            background-color: var(--color-fondo-codigo);
+            color: var(--color-texto);
+            border: 1px solid var(--color-borde);
+            padding: 5px;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <button id="toggleModo" onclick="toggleModo()">
+        <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+            <path fill="currentColor" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z" />
+        </svg>
+        Cambiar modo
+    </button>
+
+    <h1>TP 11 - JavaScript - Respuestas</h1>
+    
+    <section class="phase">
+        <h2>Fase 1: Teoría - Coerción, tipos, variables, operadores</h2>
+        
+        <div class="exercise">
+            <h3>Ejercicio 1: ¿Qué devuelve cada expresión?</h3>
+            <ul>
+                <li><strong>console.log("5" + 3);</strong> → "53" (coerción de número a string y concatenación)</li>
+                <li><strong>console.log("5" - 3);</strong> → 2 (coerción de string a número y resta)</li>
+                <li><strong>console.log(true + 1);</strong> → 2 (true se convierte a 1, luego suma)</li>
+                <li><strong>console.log(null + 5);</strong> → 5 (null se convierte a 0, luego suma)</li>
+                <li><strong>console.log(undefined + 1);</strong> → NaN (undefined se convierte a NaN, cualquier operación con NaN da NaN)</li>
+            </ul>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 2: Convertir valores para que sumen correctamente</h3>
+            <ul>
+                <li><strong>"15" y 30:</strong> Se puede usar parseInt("15") + 30 o Number("15") + 30</li>
+                <li><strong>"true" y "false":</strong> 
+                    "true" se puede convertir a 1 usando Boolean("true") que da true, y luego Number(true) que da 1.
+                    "false" se convierte a 0 de forma similar. Esto ocurre porque en JavaScript, 
+                    cualquier string no vacío se evalúa como true, pero "false" como string sigue siendo un string no vacío, 
+                    por lo que Boolean("false") da true. Para obtener el valor numérico correcto, 
+                    deberíamos comparar el string: ("true" === "true") ? 1 : 0.
+                </li>
+            </ul>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 3: ¿Qué hay guardado en la variable a?</h3>
+            <p><strong>a = console.log("jorge")</strong> → La variable a contendrá <code>undefined</code> porque console.log() no devuelve ningún valor (retorna undefined).</p>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 4: Tipos de operadores en JavaScript</h3>
+            <ul>
+                <li><strong>Aritméticos:</strong> +, -, *, /, %, ** (exponenciación), ++, --</li>
+                <li><strong>Lógicos:</strong> && (AND), || (OR), ! (NOT)</li>
+                <li><strong>Relacionales:</strong> ==, ===, !=, !==, >, <, >=, <=</li>
+                <li><strong>Asignación:</strong> =, +=, -=, *=, /=, %=, **=</li>
+            </ul>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 4b: ¿Qué hace el siguiente código?</h3>
+            <pre>while (true) {
+    console.log("el resultado es:");
+}
+console.log(3);</pre>
+            <p>Este código crea un bucle infinito que imprimirá continuamente "el resultado es:" en la consola. La línea console.log(3) nunca se ejecutará porque el bucle while(true) nunca termina.</p>
+        </div>
+    </section>
+    
+    <section class="phase">
+        <h2>Fase 2: Estructuras de control - if / else / else if</h2>
+        
+        <div class="exercise">
+            <h3>Ejercicio 5: Función semáforo</h3>
+            <pre>function semaforo(color) {
+    if (color === "verde") {
+        return "Avanzar";
+    } else if (color === "amarillo") {
+        return "Precaución";
+    } else if (color === "rojo") {
+        return "Detenerse";
+    } else {
+        return "Color no reconocido";
+    }
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarSemaforo()">Probar función semáforo</button>
+                <div id="resultado-semaforo" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 6: Función de temperatura</h3>
+            <pre>function evaluarTemperatura(temp) {
+    if (temp < 0) {
+        return "Frío extremo";
+    } else if (temp >= 0 && temp <= 15) {
+        return "Frío";
+    } else if (temp >= 16 && temp <= 30) {
+        return "Agradable";
+    } else {
+        return "Calor";
+    }
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <input type="number" id="temp-input" placeholder="Ingresa una temperatura">
+                <button class="test-button" onclick="probarTemperatura()">Evaluar temperatura</button>
+                <div id="resultado-temperatura" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 7: Código más prolijo</h3>
+            <p>Código original:</p>
+            <pre>if (edad >= 18) {
+    if (edad < 65) {
+        if (edad % 2 === 0) {
+            console.log("Sos un adulto par")
+        }
+    }
+} else {
+    if (edad < 18) {
+        if (edad % 2 !== 0) {
+            console.log("Sos un menor impar")
+        }
+    }
+}</pre>
+            <p>Código mejorado:</p>
+            <pre>if (edad >= 18 && edad < 65 && edad % 2 === 0) {
+    console.log("Sos un adulto par");
+} else if (edad < 18 && edad % 2 !== 0) {
+    console.log("Sos un menor impar");
+}</pre>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 8: Saludo personalizado por hora</h3>
+            <pre>function saludoPersonalizado() {
+    const d = new Date();
+    const hora = d.getHours();
+    
+    if (hora >= 6 && hora <= 12) {
+        return "Buen día";
+    } else if (hora >= 13 && hora <= 19) {
+        return "Buenas tardes";
+    } else {
+        return "Buenas noches";
+    }
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarSaludo()">Obtener saludo</button>
+                <div id="resultado-saludo" class="result"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="phase">
+        <h2>Fase 3: While, contadores y acumuladores</h2>
+        
+        <div class="exercise">
+            <h3>Ejercicio 9: 10 números aleatorios y promedio</h3>
+            <pre>function generarNumeros() {
+    let numeros = [];
+    let suma = 0;
+    
+    for (let i = 0; i < 10; i++) {
+        const num = Math.floor(Math.random() * 100) + 1;
+        numeros.push(num);
+        suma += num;
+    }
+    
+    const promedio = suma / 10;
+    return { numeros, promedio };
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarNumeros()">Generar números aleatorios</button>
+                <div id="resultado-numeros" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 10: Contador de frases</h3>
+            <pre>function contarFrases() {
+    let frases = [];
+    let frase = "";
+    
+    while (frase !== "FIN") {
+        frase = prompt("Ingresa una frase (escribe 'FIN' para terminar):");
+        if (frase !== "FIN") {
+            frases.push(frase);
+        }
+    }
+    
+    return frases.length;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarFrases()">Contar frases</button>
+                <div id="resultado-frases" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 11: Cargador de energía</h3>
+            <pre>function cargadorEnergia() {
+    let energia = 0;
+    let ciclos = 0;
+    
+    while (energia < 100) {
+        const incremento = Math.floor(Math.random() * 10) + 1;
+        energia += incremento;
+        ciclos++;
+    }
+    
+    return { energia, ciclos };
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarCargador()">Simular cargador</button>
+                <div id="resultado-cargador" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 12: Matriz 3x3 con while anidado</h3>
+            <pre>function crearMatriz() {
+    let matriz = [];
+    let fila = 0;
+    
+    while (fila < 3) {
+        let columna = 0;
+        let filaActual = [];
+        
+        while (columna < 3) {
+            filaActual.push(`F${fila+1}C${columna+1}`);
+            columna++;
+        }
+        
+        matriz.push(filaActual);
+        fila++;
+    }
+    
+    return matriz;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarMatriz()">Crear matriz</button>
+                <div id="resultado-matriz" class="result"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="phase">
+        <h2>Fase 4: For e iteración de arrays</h2>
+        
+        <div class="exercise">
+            <h3>Ejercicio 13: Recorrer array de temperaturas</h3>
+            <pre>function analizarTemperaturas() {
+    const temperaturas = [25,30,10,3,9,20,22,15,18,20,22];
+    let contador = 0;
+    let resultado = "Temperaturas: ";
+    
+    for (let i = 0; i < temperaturas.length; i++) {
+        resultado += temperaturas[i] + " ";
+        if (temperaturas[i] > 25) {
+            contador++;
+        }
+    }
+    
+    resultado += `\nValores que superan 25°C: ${contador}`;
+    return resultado;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarTemperaturas()">Analizar temperaturas</button>
+                <div id="resultado-temperaturas" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 14: Días y temperaturas</h3>
+            <pre>function mostrarDiasTemperaturas() {
+    const dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+    const temperaturas = [22, 25, 20, 18, 30, 28, 26];
+    let resultado = "";
+    
+    for (let i = 0; i < dias.length; i++) {
+        resultado += `${dias[i]}: ${temperaturas[i]}°C\n`;
+    }
+    
+    return resultado;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarDiasTemperaturas()">Mostrar días y temperaturas</button>
+                <div id="resultado-dias-temp" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 15: Sumar valores de arrays</h3>
+            <pre>function sumarArrays() {
+    const array1 = [56, 4, 3];
+    const array2 = [4, 33, 64];
+    const array3 = [7, -23, 9];
+    let sumaTotal = 0;
+    
+    // Sumar array1
+    for (let i = 0; i < array1.length; i++) {
+        sumaTotal += array1[i];
+    }
+    
+    // Sumar array2
+    for (let i = 0; i < array2.length; i++) {
+        sumaTotal += array2[i];
+    }
+    
+    // Sumar array3
+    for (let i = 0; i < array3.length; i++) {
+        sumaTotal += array3[i];
+    }
+    
+    return sumaTotal;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarSumaArrays()">Sumar arrays</button>
+                <div id="resultado-suma-arrays" class="result"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="phase">
+        <h2>Fase 5: Funciones</h2>
+        
+        <div class="exercise">
+            <h3>Ejercicio 17: Conversión de temperaturas</h3>
+            <pre>// De Celsius a Fahrenheit
+function celsiusAFahrenheit(celsius) {
+    return (celsius * 9/5) + 32;
+}
+
+// De Fahrenheit a Celsius
+function fahrenheitACelsius(fahrenheit) {
+    return (fahrenheit - 32) * 5/9;
+}</pre>
+            <div class="output">
+                <p>Prueba de las funciones:</p>
+                <input type="number" id="celsius-input" placeholder="Grados Celsius">
+                <button class="test-button" onclick="probarCelsiusAFahrenheit()">Convertir a Fahrenheit</button>
+                <div id="resultado-celsius-fahrenheit" class="result"></div>
+                
+                <input type="number" id="fahrenheit-input" placeholder="Grados Fahrenheit">
+                <button class="test-button" onclick="probarFahrenheitACelsius()">Convertir a Celsius</button>
+                <div id="resultado-fahrenheit-celsius" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 18: Promedio de array</h3>
+            <pre>function calcularPromedio(arr) {
+    let suma = 0;
+    for (let i = 0; i < arr.length; i++) {
+        suma += arr[i];
+    }
+    return suma / arr.length;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarPromedio()">Calcular promedio de [10, 20, 30, 40, 50]</button>
+                <div id="resultado-promedio" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 19: Buscar valor en array</h3>
+            <pre>function buscarValor(arr, valor) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === valor) {
+            return true;
+        }
+    }
+    return false;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarBusqueda()">Buscar 30 en [10, 20, 30, 40, 50]</button>
+                <div id="resultado-busqueda" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 20: Mensaje personalizado</h3>
+            <pre>function mensajePersonalizado(nombre, edad) {
+    return `Hola, ${nombre}. Tenés ${edad} años.`;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <input type="text" id="nombre-input" placeholder="Nombre">
+                <input type="number" id="edad-input" placeholder="Edad">
+                <button class="test-button" onclick="probarMensaje()">Generar mensaje</button>
+                <div id="resultado-mensaje" class="result"></div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>Ejercicio 21: Mostrar nombres y apodos</h3>
+            <pre>function mostrarNombres(nombrePrincipal, ...apodos) {
+    let resultado = `Nombre: ${nombrePrincipal}`;
+    if (apodos.length > 0) {
+        resultado += ` - Apodos: ${apodos.join(", ")}`;
+    }
+    return resultado;
+}</pre>
+            <div class="output">
+                <p>Prueba de la función:</p>
+                <button class="test-button" onclick="probarNombres()">Probar con "Martina", "La Colo", "Tin", "Marty"</button>
+                <div id="resultado-nombres" class="result"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="phase">
+        <h2>¡Felicitaciones!</h2>
+        <p>Programar no es solo escribir código, es animarse a pensar distinto, a equivocarse mil veces y volver a intentar. Cada error es un paso más cerca de convertirte en un mejor programador. Seguí metiéndole tiempo, creatividad y curiosidad. ¡Acordate que el único límite es tu imaginación (y a veces el café que tengas en la taza)!</p>
+    </section>
+
+    <script>
+        // Función para cambiar entre modo oscuro y claro
+        function toggleModo() {
+            const body = document.body;
+            const currentMode = body.getAttribute('data-modo');
+            const newMode = currentMode === 'oscuro' ? 'claro' : 'oscuro';
+            body.setAttribute('data-modo', newMode);
+            
+            // Cambiar el ícono del botón
+            const button = document.getElementById('toggleModo');
+            if (newMode === 'claro') {
+                button.innerHTML = `<svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor" d="M17.75,4.09L15.22,6.03L16.13,9.09L13.5,7.28L10.87,9.09L11.78,6.03L9.25,4.09L12.44,4L13.5,1L14.56,4L17.75,4.09M21.25,11L19.61,12.25L20.2,14.23L18.5,13.06L16.8,14.23L17.39,12.25L15.75,11L17.81,10.95L18.5,9L19.19,10.95L21.25,11M18.97,15.95C19.8,15.87 20.69,17.05 20.16,17.8C19.84,18.25 19.5,18.67 19.08,19.07C15.17,23 8.84,23 4.94,19.07C1.03,15.17 1.03,8.83 4.94,4.93C5.34,4.53 5.76,4.17 6.21,3.85C6.96,3.32 8.14,4.21 8.06,5.04C7.79,7.9 8.75,10.87 10.95,13.06C13.14,15.26 16.1,16.22 18.97,15.95M17.33,17.97C14.5,17.81 11.7,16.64 9.53,14.5C7.36,12.31 6.2,9.5 6.04,6.68C3.23,9.82 3.34,14.64 6.35,17.66C9.37,20.67 14.19,20.78 17.33,17.97Z" />
+                </svg> Cambiar modo`;
+            } else {
+                button.innerHTML = `<svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                    <path fill="currentColor" d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z" />
+                </svg> Cambiar modo`;
+            }
+        }
+
+        // Ejercicio 5: Función semáforo
+        function semaforo(color) {
+            if (color === "verde") {
+                return "Avanzar";
+            } else if (color === "amarillo") {
+                return "Precaución";
+            } else if (color === "rojo") {
+                return "Detenerse";
+            } else {
+                return "Color no reconocido";
+            }
+        }
+        
+        function probarSemaforo() {
+            const colores = ["verde", "amarillo", "rojo", "azul"];
+            let resultado = "";
+            for (let color of colores) {
+                resultado += `semaforo("${color}") = "${semaforo(color)}"\n`;
+            }
+            document.getElementById("resultado-semaforo").textContent = resultado;
+        }
+        
+        // Ejercicio 6: Función de temperatura
+        function evaluarTemperatura(temp) {
+            if (temp < 0) {
+                return "Frío extremo";
+            } else if (temp >= 0 && temp <= 15) {
+                return "Frío";
+            } else if (temp >= 16 && temp <= 30) {
+                return "Agradable";
+            } else {
+                return "Calor";
+            }
+        }
+        
+        function probarTemperatura() {
+            const temp = parseFloat(document.getElementById("temp-input").value);
+            if (!isNaN(temp)) {
+                document.getElementById("resultado-temperatura").textContent = 
+                    `${temp}°C: ${evaluarTemperatura(temp)}`;
+            } else {
+                document.getElementById("resultado-temperatura").textContent = 
+                    "Por favor ingresa un valor numérico válido";
+            }
+        }
+        
+        // Ejercicio 8: Saludo personalizado
+        function saludoPersonalizado() {
+            const d = new Date();
+            const hora = d.getHours();
+            
+            if (hora >= 6 && hora <= 12) {
+                return "Buen día";
+            } else if (hora >= 13 && hora <= 19) {
+                return "Buenas tardes";
+            } else {
+                return "Buenas noches";
+            }
+        }
+        
+        function probarSaludo() {
+            const d = new Date();
+            const hora = d.getHours();
+            document.getElementById("resultado-saludo").textContent = 
+                `Hora actual: ${hora}:00 - ${saludoPersonalizado()}`;
+        }
+        
+        // Ejercicio 9: Números aleatorios y promedio
+        function generarNumeros() {
+            let numeros = [];
+            let suma = 0;
+            
+            for (let i = 0; i < 10; i++) {
+                const num = Math.floor(Math.random() * 100) + 1;
+                numeros.push(num);
+                suma += num;
+            }
+            
+            const promedio = suma / 10;
+            return { numeros, promedio };
+        }
+        
+        function probarNumeros() {
+            const resultado = generarNumeros();
+            document.getElementById("resultado-numeros").textContent = 
+                `Números: ${resultado.numeros.join(", ")}\nPromedio: ${resultado.promedio.toFixed(2)}`;
+        }
+        
+        // Ejercicio 10: Contador de frases
+        function contarFrases() {
+            let frases = [];
+            let frase = "";
+            
+            // En un entorno web, usaremos un array predefinido para simular
+            // ya que prompt() no es ideal para una demostración en página web
+            const frasesEjemplo = [
+                "Hola mundo",
+                "JavaScript es divertido",
+                "Aprendiendo programación",
+                "TP de JavaScript"
+            ];
+            
+            for (let i = 0; i < frasesEjemplo.length; i++) {
+                frases.push(frasesEjemplo[i]);
+            }
+            
+            return frases.length;
+        }
+        
+        function probarFrases() {
+            const cantidad = contarFrases();
+            document.getElementById("resultado-frases").textContent = 
+                `Se ingresaron ${cantidad} frases antes de escribir "FIN"`;
+        }
+        
+        // Ejercicio 11: Cargador de energía
+        function cargadorEnergia() {
+            let energia = 0;
+            let ciclos = 0;
+            
+            while (energia < 100) {
+                const incremento = Math.floor(Math.random() * 10) + 1;
+                energia += incremento;
+                ciclos++;
+            }
+            
+            return { energia, ciclos };
+        }
+        
+        function probarCargador() {
+            const resultado = cargadorEnergia();
+            document.getElementById("resultado-cargador").textContent = 
+                `Energía final: ${resultado.energia}\nCiclos necesarios: ${resultado.ciclos}`;
+        }
+        
+        // Ejercicio 12: Matriz 3x3
+        function crearMatriz() {
+            let matriz = [];
+            let fila = 0;
+            
+            while (fila < 3) {
+                let columna = 0;
+                let filaActual = [];
+                
+                while (columna < 3) {
+                    filaActual.push(`F${fila+1}C${columna+1}`);
+                    columna++;
+                }
+                
+                matriz.push(filaActual);
+                fila++;
+            }
+            
+            return matriz;
+        }
+        
+        function probarMatriz() {
+            const matriz = crearMatriz();
+            let resultado = "Matriz 3x3:\n";
+            for (let i = 0; i < matriz.length; i++) {
+                resultado += matriz[i].join(" ") + "\n";
+            }
+            document.getElementById("resultado-matriz").textContent = resultado;
+        }
+        
+        // Ejercicio 13: Temperaturas
+        function analizarTemperaturas() {
+            const temperaturas = [25,30,10,3,9,20,22,15,18,20,22];
+            let contador = 0;
+            let resultado = "Temperaturas: ";
+            
+            for (let i = 0; i < temperaturas.length; i++) {
+                resultado += temperaturas[i] + " ";
+                if (temperaturas[i] > 25) {
+                    contador++;
+                }
+            }
+            
+            resultado += `\nValores que superan 25°C: ${contador}`;
+            return resultado;
+        }
+        
+        function probarTemperaturas() {
+            document.getElementById("resultado-temperaturas").textContent = analizarTemperaturas();
+        }
+        
+        // Ejercicio 14: Días y temperaturas
+        function mostrarDiasTemperaturas() {
+            const dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+            const temperaturas = [22, 25, 20, 18, 30, 28, 26];
+            let resultado = "";
+            
+            for (let i = 0; i < dias.length; i++) {
+                resultado += `${dias[i]}: ${temperaturas[i]}°C\n`;
+            }
+            
+            return resultado;
+        }
+        
+        function probarDiasTemperaturas() {
+            document.getElementById("resultado-dias-temp").textContent = mostrarDiasTemperaturas();
+        }
+        
+        // Ejercicio 15: Sumar arrays
+        function sumarArrays() {
+            const array1 = [56, 4, 3];
+            const array2 = [4, 33, 64];
+            const array3 = [7, -23, 9];
+            let sumaTotal = 0;
+            
+            // Sumar array1
+            for (let i = 0; i < array1.length; i++) {
+                sumaTotal += array1[i];
+            }
+            
+            // Sumar array2
+            for (let i = 0; i < array2.length; i++) {
+                sumaTotal += array2[i];
+            }
+            
+            // Sumar array3
+            for (let i = 0; i < array3.length; i++) {
+                sumaTotal += array3[i];
+            }
+            
+            return sumaTotal;
+        }
+        
+        function probarSumaArrays() {
+            const resultado = sumarArrays();
+            document.getElementById("resultado-suma-arrays").textContent = 
+                `Suma total de todos los arrays: ${resultado}`;
+        }
+        
+        // Ejercicio 17: Conversión de temperaturas
+        function celsiusAFahrenheit(celsius) {
+            return (celsius * 9/5) + 32;
+        }
+        
+        function fahrenheitACelsius(fahrenheit) {
+            return (fahrenheit - 32) * 5/9;
+        }
+        
+        function probarCelsiusAFahrenheit() {
+            const celsius = parseFloat(document.getElementById("celsius-input").value);
+            if (!isNaN(celsius)) {
+                const fahrenheit = celsiusAFahrenheit(celsius);
+                document.getElementById("resultado-celsius-fahrenheit").textContent = 
+                    `${celsius}°C = ${fahrenheit.toFixed(2)}°F`;
+            } else {
+                document.getElementById("resultado-celsius-fahrenheit").textContent = 
+                    "Por favor ingresa un valor numérico válido";
+            }
+        }
+        
+        function probarFahrenheitACelsius() {
+            const fahrenheit = parseFloat(document.getElementById("fahrenheit-input").value);
+            if (!isNaN(fahrenheit)) {
+                const celsius = fahrenheitACelsius(fahrenheit);
+                document.getElementById("resultado-fahrenheit-celsius").textContent = 
+                    `${fahrenheit}°F = ${celsius.toFixed(2)}°C`;
+            } else {
+                document.getElementById("resultado-fahrenheit-celsius").textContent = 
+                    "Por favor ingresa un valor numérico válido";
+            }
+        }
+        
+        // Ejercicio 18: Promedio de array
+        function calcularPromedio(arr) {
+            let suma = 0;
+            for (let i = 0; i < arr.length; i++) {
+                suma += arr[i];
+            }
+            return suma / arr.length;
+        }
+        
+        function probarPromedio() {
+            const array = [10, 20, 30, 40, 50];
+            const promedio = calcularPromedio(array);
+            document.getElementById("resultado-promedio").textContent = 
+                `Promedio de [${array.join(", ")}] = ${promedio}`;
+        }
+        
+        // Ejercicio 19: Buscar valor en array
+        function buscarValor(arr, valor) {
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] === valor) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        
+        function probarBusqueda() {
+            const array = [10, 20, 30, 40, 50];
+            const valor = 30;
+            const encontrado = buscarValor(array, valor);
+            document.getElementById("resultado-busqueda").textContent = 
+                `¿El valor ${valor} está en [${array.join(", ")}]? ${encontrado ? "Sí" : "No"}`;
+        }
+        
+        // Ejercicio 20: Mensaje personalizado
+        function mensajePersonalizado(nombre, edad) {
+            return `Hola, ${nombre}. Tenés ${edad} años.`;
+        }
+        
+        function probarMensaje() {
+            const nombre = document.getElementById("nombre-input").value;
+            const edad = document.getElementById("edad-input").value;
+            
+            if (nombre && edad) {
+                document.getElementById("resultado-mensaje").textContent = 
+                    mensajePersonalizado(nombre, edad);
+            } else {
+                document.getElementById("resultado-mensaje").textContent = 
+                    "Por favor completa ambos campos";
+            }
+        }
+        
+        // Ejercicio 21: Mostrar nombres y apodos
+        function mostrarNombres(nombrePrincipal, ...apodos) {
+            let resultado = `Nombre: ${nombrePrincipal}`;
+            if (apodos.length > 0) {
+                resultado += ` - Apodos: ${apodos.join(", ")}`;
+            }
+            return resultado;
+        }
+        
+        function probarNombres() {
+            const resultado = mostrarNombres("Martina", "La Colo", "Tin", "Marty");
+            document.getElementById("resultado-nombres").textContent = resultado;
+        }
+    </script>
+</body>
+</html>
